@@ -1,0 +1,83 @@
+while True:
+    print("PROGRAMA PARA CALCULAR O IMC".center(60,"="))
+    #Validação do nome
+    while True:
+        nome = input("Digite o seu nome:").strip().upper()
+        partes_nome = nome.split()
+        if len(partes_nome) == 0:
+            print("Erro. Digite um nome válido.")
+        elif any(not parte.isalpha() for parte in partes_nome):
+            print("Erro. Digite apenas letras (sem números ou simbolos).")
+        elif len(nome.replace(" "," "))<3:
+            print("Erro:  nome deve ter pelo menos 3 letras(sem contar os espaços).")
+        else:
+            break
+    #Validação da idade
+    while True:
+        idade = input("Digite a sua idade.").strip()
+        if not idade.isdigit():
+            print("Erro. Digite apenas números.")
+        else:
+            idade = int(idade)
+            break
+    #Validação da altura(float)
+    while True:
+        try:
+            altura = float(input("Digite a sua altura em metros:").replace(",","."))
+            if altura <=0 :
+                print("Erro. A altura deve ser maior que ZERO.")
+            else:
+                break
+        except:
+            print("erro. Digite um numero válido.(ex 1.72)")
+    print()
+
+    #validação do peso (Float)
+    while True:
+        try:
+            peso = float(input("Digite o seu peso em kilos: ").replace(","," "))
+            if peso <=0:
+                print("Erro. O peso deve ser maior que zero ")
+            else:
+                break
+        except:
+            print("Erro. Digite um numero válido(ex:70.4)")
+    imc = peso / (altura ** 2)
+    #resultado
+    print("RESULTADO".center(60,"="))
+    print("Nome:",nome)
+    print("Idade:",idade, " anos.")
+    print("Altura:",altura, "metros.")
+    print("Peso",peso, "kilos. ")
+    print("IMC:",imc, "imc. ")
+    print()
+    print("LAUDO".center(60,"="))
+    print("Ol", nome, "você tem", idade,"anos de idade."
+          "\nSua Altura é de:",altura,"metros e seu peso medido foi de:",peso,"kilos,"
+          "\nA sua Massa corpórica calculada foi de:",round(imc,3))
+    print()
+    print("="*60)
+    if imc <=18.5:
+        print("Você esta a baixo do peso adequado"
+              "\nProcure uma orientação médica.")
+    elif imc <= 24.9:
+        print("\"PARABENS\"\nVocê está no peso ideal.")
+    elif imc <=29.9:
+        print("\"CUIDADO\"\nVocê está com sorbrepeso,")
+    else:
+        print("Você está acima do peso."
+              "\nProcura uma orientação nutricional")
+    #Validação de saida
+    while True:
+        sair = input("Deseja realizar outra analise?(s/n):").strip().lower()
+        if sair not in["s","n"]:
+            print("Erro. Digite 's' para sim ou 'n' para não.")
+        else:
+            break
+    if sair == "n":
+        break
+    else:
+        print("Vamos calcular novamene,\n")
+print()
+print("Obrigado pelos dados."
+      "\nVolte Sempre")
