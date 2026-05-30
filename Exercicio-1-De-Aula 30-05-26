@@ -1,0 +1,40 @@
+import random
+while True:
+    
+    num_secreto = random.randrange(100,1000)
+    tentativas = 0
+    print("=== ADVINHE O NÚMERO ===".center(60))
+    print()
+    print("Digite 0 para sair quando quiser.\n")
+    while True:
+        while True:
+            entrada = input("Digite um número inteiro com 3 digitos: ")
+            if entrada.isdigit() and (len(entrada) ==3 or entrada == "0"):
+                num = int(entrada)
+                break
+            else:
+                print("Entrada invalida. Digite um número de 3 digitos")
+        if num == 0:
+            print("Você escolheu sair. É noix...")
+            exit()
+        tentativas += 1
+        if num == num_secreto:
+            print(f"\nParabens! Você acertou o numero negrin {num_secreto}.")
+            print(f"Você acertou em {tentativas} tentativas.")
+            break
+        else:
+            print("Não foi dessa vez. Tente novamente, ")
+            if num > num_secreto:
+                print("O número secreto é menor")
+            else:
+                print("O número é maior jegue")
+    while True:
+        resp = input("Deseja jogar novamente? [s/n]").strip().lower()
+        if resp in ("s","n"):
+            break
+        print("Digita 's' ou 'n' seu burro, jegue")
+
+        if resp == "n":
+            print("Você decidiu parar de ser burro e vazar, negrin")
+            break
+print("Flwww")
