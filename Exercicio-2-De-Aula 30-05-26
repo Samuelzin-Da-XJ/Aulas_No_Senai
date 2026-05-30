@@ -1,0 +1,25 @@
+vogais = {"a", "ã", "e", "é", "i", "õ", "o", "ó", "u"}
+
+while True:
+    palavra = input("Digite uma palavra: ")
+    
+    if not palavra.isalpha():
+        print("Erro. Digite apenas letras, sem números ou símbolos\n")
+        continue
+        
+    print(f"Você digitou {palavra}.")
+    print(f"As consoantes de {palavra} são: ", end="")
+    
+    for letra in palavra:
+        if letra.lower() not in vogais:
+            print(letra, end=" ")
+    print("\n")
+    
+    while True:
+        resp = input("Você deseja digitar outra palavra (s/n): ").strip().lower()
+        if resp in ("s", "n"):
+            break
+        print("Digite 's' ou 'n' apenas")
+        
+    if resp == "n":
+        break
